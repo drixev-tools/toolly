@@ -1,8 +1,8 @@
 # toolly
 
-A lightweight wrappers around funtions or promises that simplifies:
-- Retry funtions
-- Concat or joins functions 
+Lightweight wrappers around functions and promises to:
+- Retry functions
+- Join functions and run them together
 
 ## Install
 
@@ -23,7 +23,7 @@ Retry executing your functions as many times as you want before displaying the e
     fn: function1, // your function
     retry: 3,
     delay: 1000, // milliseconds
-    fnError: (err: any) => { // CUSTOM MANAGE }
+    fnError: (err: any) => { /* handle the error */ }
   })
 ```
 
@@ -58,8 +58,8 @@ Join your functions in a container, share args and control the execution.
 
 ```bash
 
-    const fn1 = async (shared) => { //TODO }
-    const fn2 = async (shared) => { //TODO }
+    const fn1 = async (shared) => { /* your code */ }
+    const fn2 = async (shared) => { /* your code */ }
 
     await joinFns({
         fns: [fn1, fn2, ...],
@@ -91,13 +91,13 @@ Join your functions in a container, share args and control the execution.
 const { retryFn } = require('@drixev-tools/toolly');
 
 const fn1 = async () => {
-    //TODO
+    // your code
     throw { code: "NETWORK", message: "cancel" }
 }
 
 const fn2 = async () => {
     try {
-        //TODO
+        // your code
         throw new Error("Something was wrong in test2");
     }
     catch (e) {
@@ -106,7 +106,7 @@ const fn2 = async () => {
 }
 
 const fn3 = () => async () => {
-    //TODO
+    // your code
     throw new Error("Something was wrong in test3");
 }
 
@@ -129,17 +129,17 @@ const result = await retryFn({
 const { joinFns } = require('@drixev-tools/toolly');
 
 const fn1 = async (arg_shared) => { 
-    //TODO
+    // your code
 };
 
 const fn2 = async (arg_shared) => {
-    //TODO
+    // your code
     throw Error("Don't start middleware 3");
 };
 
 const fn3 = async (arg_shared) => {
-    //TODO
-    throw { code:"01" message: "Don't start middleware 3" } ;
+    // your code
+    throw { code: "01", message: "Don't start middleware 3" } ;
 };
 
 const run = joinFns({
